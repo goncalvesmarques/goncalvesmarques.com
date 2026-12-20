@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { content, homePath } from '../data/site';
+
+const en = content.en.notFound;
+const pt = content['pt-br'].notFound;
+---
+
+<Base lang="en" title="404 — Not found · Victor Gonçalves" description={en.title} translated={false}>
+  <main class="wrap nf">
+    <p class="mono muted">$ curl -I {Astro.url.pathname}</p>
+    <h1>HTTP 404</h1>
+    <p class="muted">{en.title} <span lang="pt-BR">· {pt.title}</span></p>
+    <div class="actions">
+      <a class="btn primary" href={homePath.en}>{en.back}</a>
+      <a class="btn" href={homePath['pt-br']} lang="pt-BR">{pt.back}</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    letter-spacing: -0.03em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

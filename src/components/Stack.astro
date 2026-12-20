@@ -1,0 +1,49 @@
+---
+import { content, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<section id="stack" class="wrap section">
+  <p class="prompt">$ cat package.json | jq .stack</p>
+  <h2>{t.sections.stack}</h2>
+  <dl class="grid">
+    {
+      t.stack.map((s) => (
+        <div class="cell">
+          <dt class="muted">{s.group}</dt>
+          <dd>{s.items}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .grid {
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .cell {
+    padding: 20px;
+    background: var(--card);
+  }
+  dt {
+    font-size: 13px;
+  }
+  dd {
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+</style>

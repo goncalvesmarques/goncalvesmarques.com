@@ -1,0 +1,43 @@
+---
+import { content, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<section id="writing" class="wrap section">
+  <p class="prompt">$ cat ~/notes/*.md</p>
+  <h2>{t.sections.writing}</h2>
+  <div class="grid-auto">
+    {
+      t.posts.map((p) => (
+        <a class="card post" href={p.href}>
+          <p class="mono muted meta">
+            {p.date} · {p.minutes} {t.labels.minutes}
+          </p>
+          <p class="title">{p.title}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .post {
+    display: block;
+    padding: 22px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+</style>

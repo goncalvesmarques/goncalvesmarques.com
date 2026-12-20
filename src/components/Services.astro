@@ -1,0 +1,75 @@
+---
+import { content, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<section aria-label={t.servicesLabel} class="strip">
+  <div class="wrap row">
+    {
+      t.services.map((s) => (
+        <div class="item">
+          <div class="head">
+            <span class="mono host">
+              <span class="acc">{s.host}</span>goncalvesmarques.com
+            </span>
+            <span class="state">
+              <span class:list={['dot', s.status === 'planned' && 'planned']} />
+              {s.status === 'planned' ? t.status.planned : t.status.up}
+            </span>
+          </div>
+          <p class="muted">{s.note}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .item {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .host {
+    font-size: 14px;
+  }
+  .acc {
+    color: var(--acc);
+  }
+  .state {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--mut);
+  }
+  p {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+</style>

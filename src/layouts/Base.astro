@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { content, htmlLang, homePath, langs, ogLocale, otherLang, profile, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Pages that exist in every language get hreflang alternates. */
+  translated?: boolean;
+}
+
+const { lang, translated = true } = Astro.props;
+const t = content[lang];
+const title = Astro.props.title ?? t.title;
+const description = Astro.props.description ?? t.description;
+const canonical = new URL(Astro.url.pathname, profile.url).href;
+
+// Structured data for search engines and AI agents (schema.org Person + WebSite).
+const sameAs = [profile.github, profile.linkedin].filter((u) => !u.includes('['));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${profile.url}/#person`,
+      name: profile.name,
+      jobTitle: t.role,
+      description: t.description,
+      url: new URL(homePath[lang], profile.url).href,
+      email: `mailto:${profile.email}`,
+      knowsLanguage: profile.languages,
+      knowsAbout: profile.knowsAbout,
+      address: { '@type': 'PostalAddress', addressCountry: 'BR' },
+      sameAs,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.url}/#website`,
+      url: profile.url,
+      name: profile.name,
+      inLanguage: langs.map((l) => htmlLang[l]),
+      publisher: { '@id': `${profile.url}/#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} data-lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      translated &&
+        langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(homePath[l], profile.url).href} />)
+    }
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL(homePath.en, profile.url).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[otherLang(lang)]} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Before first paint: apply the saved theme, and on the English home page send
+         visitors whose browser (or saved choice) prefers Portuguese to /pt-br/.
+         Crawlers and AI agents do not run this, so they always get the English page. -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (location.pathname === '/') {
+          const saved = localStorage.getItem('lang');
+          const browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          if (saved === 'pt-br' || (!saved && /^pt\b/i.test(browser))) {
+            if (!saved) sessionStorage.setItem('lang-auto', '1');
+            location.replace('/pt-br/' + location.hash);
+          }
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
