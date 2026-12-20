@@ -1,0 +1,103 @@
+---
+import { content, homePath, htmlLang, otherLang, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const other = otherLang(lang);
+// Written in the language being suggested, so the visitor can read it.
+const b = content[other].banner;
+---
+
+<aside class="lang-banner" lang={htmlLang[other]} data-lang-banner hidden>
+  <div class="wrap row">
+    <p>{b.question}</p>
+    <div class="actions">
+      <a href={homePath[other]} data-lang-choice={other} class="go">{b.action}</a>
+      <button type="button" data-lang-dismiss aria-label={b.dismiss}>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const page = document.documentElement.dataset.lang === 'pt-br' ? 'pt-br' : 'en';
+  const banner = document.querySelector<HTMLElement>('[data-lang-banner]');
+
+  function save(lang: string) {
+    try {
+      localStorage.setItem('lang', lang);
+      sessionStorage.removeItem('lang-auto');
+    } catch {
+      /* storage unavailable: the choice only lasts for this page */
+    }
+  }
+
+  // Any explicit language link (banner, header switch, command menu) records the choice.
+  document.querySelectorAll<HTMLElement>('[data-lang-choice]').forEach((el) => {
+    el.addEventListener('click', () => save(el.dataset.langChoice ?? page));
+  });
+
+  try {
+    const saved = localStorage.getItem('lang');
+    const auto = sessionStorage.getItem('lang-auto') === '1';
+    const first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    const browser = /^pt\b/i.test(first) ? 'pt-br' : 'en';
+    // Suggest the other language when we redirected automatically, or when the
+    // browser prefers a language other than this page's, and nothing was chosen yet.
+    if (banner && !saved && (auto || browser !== page)) banner.hidden = false;
+  } catch {
+    /* storage unavailable: no banner */
+  }
+
+  banner?.querySelector('[data-lang-dismiss]')?.addEventListener('click', () => {
+    save(page);
+    if (banner) banner.hidden = true;
+  });
+</script>
+
+<style>
+  .lang-banner {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .lang-banner[hidden] {
+    display: none;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .go {
+    font-weight: 600;
+    color: var(--acc);
+  }
+  button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--mut);
+  }
+  button:hover {
+    background: var(--card);
+    color: var(--ink);
+  }
+</style>

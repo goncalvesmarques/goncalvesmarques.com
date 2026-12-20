@@ -1,17 +1,24 @@
 ---
-import { site } from '../data/site';
+import { content, profile, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 ---
 
 <section id="contact" class="wrap contact">
   <div class="box">
     <div class="text">
       <p class="mono prompt">$ ./contact.sh</p>
-      <h2>Hiring for a backend or AI engineering role?</h2>
-      <p class="sub">I usually reply within a day. English or Portuguese.</p>
+      <h2>{t.contact.title}</h2>
+      <p class="sub">{t.contact.sub}</p>
     </div>
     <div class="actions">
-      <a class="mono mail" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="cv" href={site.cvPath}>CV (PDF)</a>
+      <a class="mono mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a class="cv" href={profile.cvPath}>{t.contact.cv}</a>
     </div>
   </div>
 </section>

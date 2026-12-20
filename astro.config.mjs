@@ -6,5 +6,18 @@ export default defineConfig({
   site: 'https://goncalvesmarques.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'pt-br'],
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', 'pt-br': 'pt-BR' },
+      },
+    }),
+  ],
 });

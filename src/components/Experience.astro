@@ -1,13 +1,20 @@
 ---
-import { experience } from '../data/site';
+import { content, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 ---
 
 <section id="experience" class="wrap section">
   <p class="prompt">$ git log --career</p>
-  <h2>Experience</h2>
+  <h2>{t.sections.experience}</h2>
   <ol>
     {
-      experience.map((e) => (
+      t.experience.map((e) => (
         <li>
           <span class="mono muted period">{e.period}</span>
           <div class="body">

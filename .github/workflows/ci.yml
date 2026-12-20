@@ -37,7 +37,7 @@ jobs:
       - name: required files are in the build
         run: |
           set -euo pipefail
-          for f in index.html 404.html robots.txt llms.txt sitemap-index.xml .htaccess favicon.svg; do
+          for f in index.html pt-br/index.html 404.html robots.txt llms.txt sitemap-index.xml .htaccess favicon.svg; do
             test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
 

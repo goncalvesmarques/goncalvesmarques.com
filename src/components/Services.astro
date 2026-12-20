@@ -1,11 +1,18 @@
 ---
-import { services } from '../data/site';
+import { content, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 ---
 
-<section aria-label="Live services" class="strip">
+<section aria-label={t.servicesLabel} class="strip">
   <div class="wrap row">
     {
-      services.map((s) => (
+      t.services.map((s) => (
         <div class="item">
           <div class="head">
             <span class="mono host">
@@ -13,7 +20,7 @@ import { services } from '../data/site';
             </span>
             <span class="state">
               <span class:list={['dot', s.status === 'planned' && 'planned']} />
-              {s.status === 'planned' ? 'soon' : 'up'}
+              {s.status === 'planned' ? t.status.planned : t.status.up}
             </span>
           </div>
           <p class="muted">{s.note}</p>

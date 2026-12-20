@@ -1,37 +1,44 @@
 ---
-import { site } from '../data/site';
+import { content, profile, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 ---
 
 <section id="top" class="hero">
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap inner">
     <div class="copy">
-      <p class="pill"><span class="dot"></span>{site.availability} · {site.location}</p>
-      <h1>{site.headline}</h1>
-      <p class="intro muted">{site.intro}</p>
+      <p class="pill"><span class="dot"></span>{t.availability} · {t.location}</p>
+      <h1>{t.headline}</h1>
+      <p class="intro muted">{t.intro}</p>
       <div class="ctas">
-        <a class="btn primary" href={site.cvPath}>
-          Download CV
+        <a class="btn primary" href={profile.cvPath}>
+          {t.hero.cv}
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"></path></svg>
         </a>
-        <a class="btn" href={site.github} rel="me">GitHub</a>
-        <a class="btn" href={site.linkedin} rel="me">LinkedIn</a>
+        <a class="btn" href={profile.github} rel="me">GitHub</a>
+        <a class="btn" href={profile.linkedin} rel="me">LinkedIn</a>
       </div>
     </div>
 
-    <figure class="term" aria-label="Terminal showing a sample API response with my profile">
+    <figure class="term" aria-label={t.hero.terminalLabel}>
       <div class="term-bar">
         <span></span><span></span><span></span>
         <figcaption class="mono">zsh — api.goncalvesmarques.com</figcaption>
       </div>
       <pre class="mono"><span class="k">~ $</span> curl -s api.goncalvesmarques.com/v1/me | jq
 {'{'}
-  <span class="k">"name"</span>: <span class="s">"{site.name.split(' ')[0]}"</span>,
-  <span class="k">"role"</span>: <span class="s">"{site.role}"</span>,
+  <span class="k">"name"</span>: <span class="s">"{profile.name.split(' ')[0]}"</span>,
+  <span class="k">"role"</span>: <span class="s">"Backend Engineer"</span>,
   <span class="k">"stack"</span>: [<span class="s">"Node.js"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Python"</span>],
   <span class="k">"focus"</span>: [<span class="s">"APIs"</span>, <span class="s">"microservices"</span>, <span class="s">"AI engineering"</span>],
   <span class="k">"infra"</span>: [<span class="s">"Kubernetes"</span>, <span class="s">"Terraform"</span>, <span class="s">"CI/CD"</span>],
-  <span class="k">"open_to"</span>: <span class="s">"remote · LATAM / US / EU"</span>
+  <span class="k">"open_to"</span>: <span class="s">"{t.hero.openTo}"</span>
 {'}'}
 <span class="c">HTTP 200 · application/json</span>
 <span class="k">~ $</span> <span class="cursor"></span></pre>

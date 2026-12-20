@@ -13,7 +13,13 @@ npm run check    # type and template checks
 npm run build    # static output in dist/
 ```
 
-Content lives in [`src/data/site.ts`](src/data/site.ts). Values in `[brackets]` are placeholders.
+Content lives in [`src/data/site.ts`](src/data/site.ts), one block per language. Values in `[brackets]` are placeholders.
+
+## Languages
+
+- English at `/` and Brazilian Portuguese at `/pt-br/`, linked with `hreflang` and listed in the sitemap.
+- On a first visit to `/`, a browser whose preferred language is Portuguese is sent to `/pt-br/`. Crawlers and AI agents do not run that script, so they index the English page.
+- A banner, written in the suggested language, offers the other version until the visitor picks one; the header `EN`/`PT` switch and the command menu also change it. The choice is kept in `localStorage`.
 
 ## Delivery
 

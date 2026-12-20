@@ -1,14 +1,21 @@
 ---
-import { site } from '../data/site';
+import { content, profile, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 const year = new Date().getFullYear();
 ---
 
 <footer>
   <div class="wrap row muted">
-    <span>© {year} {site.name} · goncalvesmarques.com</span>
+    <span>© {year} {profile.name} · goncalvesmarques.com</span>
     <span class="mono small">
-      Built with Astro + TypeScript ·
-      <a href="https://github.com/goncalvesmarques/goncalvesmarques.com">source</a>
+      {t.footer.builtWith} ·
+      <a href="https://github.com/goncalvesmarques/goncalvesmarques.com">{t.footer.source}</a>
     </span>
   </div>
 </footer>
