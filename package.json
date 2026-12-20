@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "description": "Personal portfolio of Victor Gonçalves, backend engineer.",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=26.15.1"
   },
   "scripts": {
     "dev": "astro dev",
