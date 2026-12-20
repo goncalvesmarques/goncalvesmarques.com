@@ -1,0 +1,80 @@
+---
+import { projects } from '../data/site';
+---
+
+<section id="work" class="wrap section">
+  <p class="prompt">$ ls ~/work</p>
+  <h2>Selected work</h2>
+  <div class="grid-auto">
+    {
+      projects.map((p) => (
+        <article class="card project">
+          <h3>{p.name}</h3>
+          <p class="muted summary">{p.summary}</p>
+          <p class="mono flow">{p.flow}</p>
+          <dl>
+            <dt class="muted">Decision</dt>
+            <dd>{p.decision}</dd>
+            <dt class="muted">Result</dt>
+            <dd>{p.result}</dd>
+          </dl>
+          <p class="mono muted tags">{p.stack.join(' · ')}</p>
+          <div class="links">
+            <a class="acc" href={p.links.caseStudy}>Case study →</a>
+            {p.links.repo && <a href={p.links.repo}>Repo</a>}
+            {p.links.live && <a href={p.links.live}>Live</a>}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .summary {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .flow {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--soft);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  dl {
+    margin: 18px 0 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    font-size: 14px;
+  }
+  dd {
+    margin: 0;
+  }
+  .tags {
+    margin-top: 18px;
+    font-size: 13px;
+  }
+  .links {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .acc {
+    color: var(--acc);
+  }
+</style>

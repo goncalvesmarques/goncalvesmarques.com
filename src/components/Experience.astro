@@ -1,0 +1,54 @@
+---
+import { experience } from '../data/site';
+---
+
+<section id="experience" class="wrap section">
+  <p class="prompt">$ git log --career</p>
+  <h2>Experience</h2>
+  <ol>
+    {
+      experience.map((e) => (
+        <li>
+          <span class="mono muted period">{e.period}</span>
+          <div class="body">
+            <p class="role">
+              {e.role} · {e.company}
+            </p>
+            <p class="muted">{e.summary}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .period {
+    flex: 0 0 160px;
+    font-size: 14px;
+  }
+  .body {
+    flex: 1 1 360px;
+  }
+  .role {
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .body .muted {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+</style>

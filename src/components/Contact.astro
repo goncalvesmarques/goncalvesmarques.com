@@ -1,0 +1,80 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="wrap contact">
+  <div class="box">
+    <div class="text">
+      <p class="mono prompt">$ ./contact.sh</p>
+      <h2>Hiring for a backend or AI engineering role?</h2>
+      <p class="sub">I usually reply within a day. English or Portuguese.</p>
+    </div>
+    <div class="actions">
+      <a class="mono mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="cv" href={site.cvPath}>CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-top: 112px;
+    padding-bottom: 72px;
+  }
+  .box {
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: 18px;
+    background: var(--term-bg);
+    color: #e8eaee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .text {
+    flex: 1 1 380px;
+  }
+  .prompt {
+    font-size: 14px;
+    color: var(--term-mut);
+  }
+  h2 {
+    margin-top: 10px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .sub {
+    margin-top: 14px;
+    color: #a9b0bc;
+    font-size: 17px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .mail {
+    background: #e8eaee;
+    color: #0f1218;
+    font-size: 15px;
+  }
+  .mail:hover {
+    color: #0f1218;
+    opacity: 0.9;
+  }
+  .cv {
+    border: 1px solid #333a46;
+    color: #e8eaee;
+  }
+</style>

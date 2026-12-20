@@ -1,0 +1,15 @@
+# Victor Gonçalves
+
+> Backend engineer based in Brazil (UTC−3), open to remote roles. Builds APIs and microservices in Node.js, TypeScript and Python, runs them on Kubernetes, and ships LLM features (RAG, MCP servers, agents) to production.
+
+## Profile
+
+- [Home](https://goncalvesmarques.com/): summary, selected work, experience, writing and stack
+- [Selected work](https://goncalvesmarques.com/#work): Chat With Your Docs (RAG), SkillCraft, demo platform
+- [Experience](https://goncalvesmarques.com/#experience)
+- [Contact](https://goncalvesmarques.com/#contact): email and CV
+
+## Code
+
+- [Site source](https://github.com/goncalvesmarques/goncalvesmarques.com)
+- [Demo platform](https://github.com/goncalvesmarques/demo-platform): Terraform for on-demand demos on a VPS, AWS or a homelab, reached only through a Cloudflare Tunnel

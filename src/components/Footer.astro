@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap row muted">
+    <span>© {year} {site.name} · goncalvesmarques.com</span>
+    <span class="mono small">
+      Built with Astro + TypeScript ·
+      <a href="https://github.com/goncalvesmarques/goncalvesmarques.com">source</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    font-size: 14px;
+  }
+  .small {
+    font-size: 13px;
+  }
+  a {
+    text-decoration: underline;
+  }
+</style>

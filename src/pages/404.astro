@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404 — Not found · Victor Gonçalves" description="This page does not exist.">
+  <main class="wrap nf">
+    <p class="mono muted">$ curl -I {Astro.url.pathname}</p>
+    <h1>HTTP 404</h1>
+    <p class="muted">This page does not exist.</p>
+    <a class="btn primary" href="/">Back to home</a>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    letter-spacing: -0.03em;
+  }
+  .btn {
+    align-self: flex-start;
+  }
+</style>
